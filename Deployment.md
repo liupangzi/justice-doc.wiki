@@ -1,8 +1,8 @@
-### MySQL
+## MySQL
 
 We recommend using [Percona][1], any other MySQL dist would work anyway.
 
-### Redis
+## Redis
 
 Install redis with yum:
 
@@ -55,6 +55,22 @@ Start RabbitMQ Server:
 
 ```bash
 systemctl start rabbitmq-server
+```
+
+
+## Sandbox
+
+Install Python 3.6
+
+```bash
+yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+yum -y install python36u python36u-pip python36u-devel
+```
+
+Install Perl 6
+
+```bash
+yum -y install rakudo
 ```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html
