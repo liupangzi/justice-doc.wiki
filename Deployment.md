@@ -1,8 +1,8 @@
-## MySQL
+## 0. MySQL 
 
 We recommend using [Percona][1], any other MySQL dist would work anyway.
 
-## Redis
+## 1. Redis
 
 Install redis with yum:
 
@@ -16,7 +16,7 @@ Start redis:
 systemctl start redis.service
 ```
 
-## RabbitMQ
+## 2. RabbitMQ
 
 Install RabbitMQ with yum:
 
@@ -57,20 +57,24 @@ Start RabbitMQ Server:
 systemctl start rabbitmq-server
 ```
 
-
-## Language Support
-
-Install Python 3.6
+## 3.Sentry
 
 ```bash
-yum -y install https://centos7.iuscommunity.org/ius-release.rpm
-yum -y install python36u python36u-pip python36u-devel
-```
+#!/bin/bash
 
-Install Perl 6
+# redis for sentry
+docker run -d --name sentry-redis redis
 
-```bash
-yum -y install rakudo
+# db for sentry
+docker run -d --name sentry-postgres -e POSTGRES_PASSWORD=sentry -e POSTGRES_USER=sentry postgres
+
+# generate secret-key
+docker run --rm sentry config generate-secret-key
+
+# run sentry
+docker run -d --name sentry-web -e SENTRY_SECRET_KEY='<key>' --link sentry-redis:redis --link sentry-postgres:postgres -p 12000:9000 sentry
+docker run -d --name sentry-cron -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run cron
+docker run -d --name sentry-worker -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run worker
 ```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html
