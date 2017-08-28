@@ -9,7 +9,8 @@ Install [Go](https://golang.org/doc/install#tarball)
 ## Enable `user_namespace`
 
 ```bash
-grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
+# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
+# reboot
 ```
 
 ## OJ Language Support
