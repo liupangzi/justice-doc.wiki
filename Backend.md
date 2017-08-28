@@ -6,6 +6,12 @@ Install [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-down
 
 Install [Go](https://golang.org/doc/install#tarball)
 
+## Enable `user_namespace`
+
+```bash
+grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
+```
+
 ## OJ Language Support
 
 Install Python 3.6
