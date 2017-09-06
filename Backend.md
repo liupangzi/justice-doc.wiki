@@ -2,7 +2,7 @@
 
 1. Dependencies
 ```bash
-yum -y install glibc-static
+yum -y install glibc-static libstdc++-static
 ```
 
 2. Enable kernel `user_namespace`
