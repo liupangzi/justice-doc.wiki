@@ -6,6 +6,9 @@ yum -y install glibc-static libstdc++-static
 ```
 
 2. Enable kernel `user_namespace`
+
+RHEL7/CentOS7 kernel configuration disables user namespaces by default as an "experimental only" feature.
+
 ```bash
 # grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
 # reboot
