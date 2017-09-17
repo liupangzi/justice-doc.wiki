@@ -1,35 +1,26 @@
-## System Requirements
+System Requirements
 
-1. Dependencies
-```bash
+Dependencies
 yum -y install glibc-static libstdc++-static
-```
+Enable kernel user_namespace
+RHEL7/CentOS7 kernel configuration disables user namespaces by default as an "experimental only" feature.
 
-## Dispatcher
+# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
+# reboot
+Dispatcher
 
-Install [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Tomcat8](https://tomcat.apache.org/download-80.cgi)
+Install JDK8 and Tomcat8
 
-## Sandbox
+Sandbox
 
-```bash
-# apt update
-# apt install software-properties-common
-# add-apt-repository ppa:hnakamur/golang-1.9
-# apt update
-# apt install golang-go
-```
+Install Go
 
-## OJ Language Support
+OJ Language Support
 
 Install Python 3.6
 
-```bash
 yum -y install https://centos7.iuscommunity.org/ius-release.rpm
 yum -y install python36u python36u-pip python36u-devel
-```
-
 Install Perl 6
 
-```bash
 yum -y install rakudo
-```
