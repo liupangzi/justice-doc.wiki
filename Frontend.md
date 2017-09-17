@@ -1,6 +1,13 @@
 ## 0. MySQL 
 
-We recommend using [Percona][1], any other MySQL dist would work anyway.
+```bash
+$ wget https://repo.percona.com/apt/percona-release_0.1-4.$(lsb_release -sc)_all.deb
+$ sudo dpkg -i percona-release_0.1-4.$(lsb_release -sc)_all.deb
+$ sudo apt-get update
+$ sudo apt-get install percona-server-server-5.7
+```
+
+See [Here](https://www.percona.com/doc/percona-server/LATEST/installation/apt_repo.html) for more details.
 
 ## 1. Redis
 
@@ -75,6 +82,12 @@ docker run --rm sentry config generate-secret-key
 docker run -d --name sentry-web -e SENTRY_SECRET_KEY='<key>' --link sentry-redis:redis --link sentry-postgres:postgres -p 12000:9000 sentry
 docker run -d --name sentry-cron -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run cron
 docker run -d --name sentry-worker -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run worker
+```
+
+## 4. PHP 7.1
+
+```bash
+sudo apt-get install -y python-software-properties
 ```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html
