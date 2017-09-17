@@ -1,10 +1,10 @@
 ## 0. MySQL 
 
 ```bash
-$ wget https://repo.percona.com/apt/percona-release_0.1-4.$(lsb_release -sc)_all.deb
-$ sudo dpkg -i percona-release_0.1-4.$(lsb_release -sc)_all.deb
-$ sudo apt-get update
-$ sudo apt-get install percona-server-server-5.7
+# wget https://repo.percona.com/apt/percona-release_0.1-4.$(lsb_release -sc)_all.deb
+# dpkg -i percona-release_0.1-4.$(lsb_release -sc)_all.deb
+# apt-get update
+# apt-get install percona-server-server-5.7
 ```
 
 See [Here](https://www.percona.com/doc/percona-server/LATEST/installation/apt_repo.html) for more details.
@@ -87,7 +87,7 @@ docker run -d --name sentry-worker -e SENTRY_SECRET_KEY='<key>' --link sentry-po
 ## 4. PHP 7.1
 
 ```bash
-sudo apt-get install -y python-software-properties
+# apt-get install -y python-software-properties
 ```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html
