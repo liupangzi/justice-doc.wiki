@@ -5,8 +5,6 @@
 yum -y install glibc-static libstdc++-static
 ```
 
-2. Enable kernel `user_namespace`
-
 ## Dispatcher
 
 Install [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Tomcat8](https://tomcat.apache.org/download-80.cgi)
@@ -14,11 +12,11 @@ Install [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-down
 ## Sandbox
 
 ```bash
-$ sudo apt update
-$ sudo apt install software-properties-common
-$ sudo add-apt-repository ppa:hnakamur/golang-1.9
-$ sudo apt update
-$ sudo apt install golang-go
+# apt update
+# apt install software-properties-common
+# add-apt-repository ppa:hnakamur/golang-1.9
+# apt update
+# apt install golang-go
 ```
 
 ## OJ Language Support
