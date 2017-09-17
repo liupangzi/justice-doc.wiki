@@ -7,20 +7,19 @@ yum -y install glibc-static libstdc++-static
 
 2. Enable kernel `user_namespace`
 
-RHEL7/CentOS7 kernel configuration disables user namespaces by default as an "experimental only" feature.
-
-```bash
-# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
-# reboot
-```
-
 ## Dispatcher
 
 Install [JDK8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and [Tomcat8](https://tomcat.apache.org/download-80.cgi)
 
 ## Sandbox
 
-Install [Go](https://golang.org/doc/install#tarball)
+```bash
+$ sudo apt update
+$ sudo apt install software-properties-common
+$ sudo add-apt-repository ppa:hnakamur/golang-1.9
+$ sudo apt update
+$ sudo apt install golang-go
+```
 
 ## OJ Language Support
 
