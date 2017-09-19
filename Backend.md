@@ -8,7 +8,7 @@
 # yum -y install glibc-static libstdc++-static
 ```
 
-### cgroup auto release
+### cgroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
 
 ```bash
 # echo 1 > /sys/fs/cgroup/cpu/notify_on_release
