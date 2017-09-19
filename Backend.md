@@ -10,7 +10,8 @@
 
 ### cgroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
 
-**warning: replace <BASEDIR>**
+> warning: replace ${BASEDIR} below, e.g. /opt/justice-sandbox
+
 ```bash
 # echo 1 > /sys/fs/cgroup/cpu/notify_on_release
 # echo 1 > /sys/fs/cgroup/memory/notify_on_release
