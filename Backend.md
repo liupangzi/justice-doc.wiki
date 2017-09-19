@@ -17,9 +17,9 @@
 # echo 1 > /sys/fs/cgroup/memory/notify_on_release
 # echo 1 > /sys/fs/cgroup/pids/notify_on_release
 
-# echo "<BASEDIR>/bin/clean_cpu_cgroup.sh" > /sys/fs/cgroup/cpu/release_agent
-# echo "<BASEDIR>/bin/clean_memory_cgroup.sh" > /sys/fs/cgroup/memory/release_agent
-# echo "<BASEDIR>/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
+# echo "${BASEDIR}/bin/clean_cpu_cgroup.sh" > /sys/fs/cgroup/cpu/release_agent
+# echo "${BASEDIR}/bin/clean_memory_cgroup.sh" > /sys/fs/cgroup/memory/release_agent
+# echo "${BASEDIR}/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
 ```
 
 ### enable kernel user_namespace
