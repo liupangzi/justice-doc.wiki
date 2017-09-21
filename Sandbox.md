@@ -1,16 +1,31 @@
-# System Requirements
+# Install Go
 
-## Dependencies
+See [here](https://golang.org/doc/install)
 
-### static compile dependencies
+# Enable kernel user_namespace
+
+CentOS 7 kernel configuration disables user namespaces by default as an "experimental only" feature, we have to re-open it.
 
 ```bash
-# yum -y install glibc-static libstdc++-static
+# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
+# reboot
 ```
 
-### cgroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
+# Deploy project
 
-> warning: replace ${BASEDIR} below, e.g. /opt/justice-sandbox
+- Download project
+```bash
+# cd /opt && git clone https://github.com/liupangzi/justice-sandbox.git
+```
+
+- Compile
+```bash
+# cd /opt/justice-sandbox && ./build.sh
+```
+
+- CGroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
+
+> warning: replace ${BASEDIR} below with your own path, e.g. /opt/justice-sandbox
 
 ```bash
 # echo 1 > /sys/fs/cgroup/cpu/notify_on_release
@@ -22,30 +37,23 @@
 # echo "${BASEDIR}/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
 ```
 
-### enable kernel user_namespace
+# OJ Language Support
 
-RHEL7/CentOS7 kernel configuration disables user namespaces by default as an "experimental only" feature.
+### C/C++
 
 ```bash
-# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
-# reboot
+# yum -y install glibc-static libstdc++-static
 ```
 
-## Dispatcher
+### Python 3.6
 
-Install JDK8 and Tomcat8
+```bash
+# yum -y install https://centos7.iuscommunity.org/ius-release.rpm
+# yum -y install python36u python36u-pip python36u-devel
+```
 
-## Sandbox
+### Perl 6
 
-Install [Golang](https://golang.org/doc/install)
-
-## OJ Language Support
-
-### Install Python 3.6
-
-yum -y install https://centos7.iuscommunity.org/ius-release.rpm
-yum -y install python36u python36u-pip python36u-devel
-
-### Install Perl 6
-
-yum -y install rakudo
+```bash
+# yum -y install rakudo
+```
