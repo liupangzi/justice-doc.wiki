@@ -42,7 +42,7 @@ CentOS 7 kernel configuration disables user namespaces by default as an "experim
 ### C/C++
 
 ```bash
-# yum -y install glibc-static libstdc++-static
+# yum -y install gcc gcc-c++ glibc-static libstdc++-static
 ```
 
 ### Python 3.6
