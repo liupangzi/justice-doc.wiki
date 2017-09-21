@@ -38,6 +38,7 @@ CentOS 7's default kernel disabled CLONE_NEWUSER for security reasons, follow st
 
 ```bash
 # yum -y install gcc gcc-c++ glibc-static libstdc++-static
+# apt install -y gcc g++
 ```
 
 ### Python 3.6
