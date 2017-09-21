@@ -118,3 +118,8 @@ server {
     }
 }
 ```
+
+- Start nginx
+```bash
+# service openresty start
+```
