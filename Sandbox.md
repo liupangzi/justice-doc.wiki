@@ -2,14 +2,9 @@
 
 See [here](https://golang.org/doc/install)
 
-# Enable kernel user_namespace
+# Upgrade kernel with CLONE_NEWUSER
 
-CentOS 7 kernel configuration disables user namespaces by default as an "experimental only" feature, we have to re-open it.
-
-```bash
-# grubby --args="user_namespace.enable=1" --update-kernel="$(grubby --default-kernel)"
-# reboot
-```
+CentOS 7's default kernel disabled CLONE_NEWUSER for security reasons, follow step 1 of [This article](https://www.vultr.com/docs/how-to-deploy-google-bbr-on-centos-7) to upgrade kernel to 4.x to enable it.
 
 # Deploy project
 
