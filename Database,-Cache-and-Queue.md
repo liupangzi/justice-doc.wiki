@@ -27,5 +27,59 @@ More detailed installation information can be found [here][1]
 > CREATE DATABASE www_justice_plus;
 ```
 
+# RabbitMQ
+
+## Update the system
+```bash
+# yum install -y epel-release
+# yum update -y
+```
+
+## Install Erlang
+```bash
+# yum install -y http://packages.erlang-solutions.com/erlang-solutions-1.0-1.noarch.rpm
+# yum install -y erlang
+```
+
+## Install RabbitMQ
+
+- Replace ${PASSWORD} with your own password.
+
+```bash
+# yum install -y rabbitmq-server
+# systemctl start rabbitmq-server
+```
+
+- Enable `rabbitmq_management` plugin
+```bash
+# rabbitmq-plugins enable rabbitmq_management
+# rabbitmqctl add_user justice ${PASSWORD}
+# rabbitmqctl set_user_tags justice administrator
+# rabbitmqctl set_permissions -p / justice ".*" ".*" ".*"
+```
+
+- Sample config for `/etc/rabbitmq/rabbitmq.config`
+```
+[
+  {kernel, [
+    {inet_default_connect_options, [{nodelay, true}]},
+    {inet_default_listen_options,  [{nodelay, true}]},
+    {inet_dist_use_interface,{127,0,0,1}}
+  ]},
+  {rabbit, [
+    {loopback_users, []},
+    {tcp_listeners, [{"127.0.0.1", 5672}]},
+    {tcp_listen_options, [{backlog, 4096}, {nodelay, true}, {sndbuf, 196608}, {recbuf, 196608}]},
+    {num_tcp_acceptors, 50},
+    {vm_memory_high_watermark, 0.8},
+    {vm_memory_high_watermark_paging_ratio, 0.75}
+  ]}
+].
+```
+
+- Restart RabbitMQ-server to take effect
+```bash
+# systemctl restart rabbitmq-server
+```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html "here"
