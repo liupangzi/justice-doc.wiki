@@ -1,93 +1,120 @@
-## 0. MySQL 
+# Install PHP
 
+- PHP 7.1
 ```bash
-# wget https://repo.percona.com/apt/percona-release_0.1-4.$(lsb_release -sc)_all.deb
-# dpkg -i percona-release_0.1-4.$(lsb_release -sc)_all.deb
-# apt-get update
-# apt-get install percona-server-server-5.7
+# rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+# rpm -Uvh https://mirror.webtatic.com/yum/el7/webtatic-release.rpm
+# yum install -y php71w-bcmath php71w-cli php71w-common php71w-fpm php71w-gd php71w-mbstring php71w-mcrypt php71w-mysqlnd php71w-opcache php71w-pdo php71w-process php71w-xml php71w-xmlrpc
 ```
 
-See [Here](https://www.percona.com/doc/percona-server/LATEST/installation/apt_repo.html) for more details.
+- Sample /etc/php-fpm.d/www.conf
+```
+[www]
+user = nobody
+group = nobody
 
-## 1. Redis
+listen = 127.0.0.1:9000
 
-Install redis with yum:
+pm = dynamic
+pm.max_children = 50
+pm.start_servers = 5
+pm.min_spare_servers = 5
+pm.max_spare_servers = 35
+pm.process_idle_timeout = 10s;
+pm.max_requests = 500
 
+slowlog = /var/log/php-fpm/www-slow.log
+request_slowlog_timeout = 10s
+```
+
+- Composer
+```
+# curl -o /usr/local/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/local/bin/composer
+```
+
+# Init project
 ```bash
-yum install redis
+# mkdir -p /var/www
+# git clone https://github.com/liupangzi/justice-frontend.git /var/www/justice.plus
+
+# cd /var/www/justice.plus
+# composer global require "fxp/composer-asset-plugin:^1.2.0"
+# composer install
 ```
 
-Start redis:
-
+### for development environment
 ```bash
-systemctl start redis.service
+# cd /var/www/justice.plus
+# php init --env=Development --overwrite=All
+// Here, replcae `192.168.216.128` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis)
+# php yii migrate
+# php yii fixture "*"
+# chown -R nobody:nobody /var/www/justice.plus
+# php yii serve --docroot="www/web" localhost:8888
+# php yii serve --docroot="admin/web" localhost:9999
 ```
 
-## 2. RabbitMQ
-
-Install RabbitMQ with yum:
-
+### for production environment
 ```bash
-# yum install -y rabbitmq-server
+# cd /var/www/justice.plus
+# php init --env=Production --overwrite=All
+// Here, replcae `127.0.0.1` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis)
+# php yii migrate
+# chown -R nobody:nobody /var/www/justice.plus
 ```
 
-Enable `rabbitmq_management` plugin:
+# Nginx
 
+- Install Openresty
 ```bash
-rabbitmq-plugins enable rabbitmq_management
+# yum install -y yum-utils
+# yum-config-manager --add-repo https://openresty.org/package/centos/openresty.repo
+# yum install -y openresty
 ```
 
-Add user `justice` for justice-oj:
-
-```bash
-rabbitmqctl add_user justice <PASSWORD>
-rabbitmqctl set_user_tags justice administrator
-rabbitmqctl set_permissions -p / justice ".*" ".*" ".*"
+- Sample server block of nginx.conf
 ```
+server {
+    listen 80;
+    server_name admin.justice.plus;
 
-Update config file `/etc/rabbitmq/rabbitmq.config`:
+    access_log /var/log/nginx/admin_justice_plus.access.log main;
+    error_log /var/log/nginx/admin_justice_plus.error.log warn;
 
+    root /var/www/justice.plus/admin/web;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php$is_args$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass 127.0.0.1:9001;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}
+
+server {
+    listen 80;
+    server_name www.justice.plus;
+
+    access_log /var/log/nginx/www_justice_plus.access.log main;
+    error_log /var/log/nginx/www_justice_plus.error.log warn;
+
+    root /var/www/justice.plus/www/web;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php$is_args$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass 127.0.0.1:9001;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}
 ```
-[
-  {rabbit, [
-    {tcp_listeners, [{"<IP_ADDR>", 5672}]}
-  ]},
-  {rabbitmq_management, [
-    {listener, [{port, 15672}, {ip, "<IP_ADDR>"}]}
-  ]}
-].
-```
-
-Start RabbitMQ Server:
-
-```bash
-systemctl start rabbitmq-server
-```
-
-## 3.Sentry
-
-```bash
-#!/bin/bash
-
-# redis for sentry
-docker run -d --name sentry-redis redis
-
-# db for sentry
-docker run -d --name sentry-postgres -e POSTGRES_PASSWORD=sentry -e POSTGRES_USER=sentry postgres
-
-# generate secret-key
-docker run --rm sentry config generate-secret-key
-
-# run sentry
-docker run -d --name sentry-web -e SENTRY_SECRET_KEY='<key>' --link sentry-redis:redis --link sentry-postgres:postgres -p 12000:9000 sentry
-docker run -d --name sentry-cron -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run cron
-docker run -d --name sentry-worker -e SENTRY_SECRET_KEY='<key>' --link sentry-postgres:postgres --link sentry-redis:redis sentry run worker
-```
-
-## 4. PHP 7.1
-
-```bash
-# apt-get install -y python-software-properties
-```
-
-  [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html
