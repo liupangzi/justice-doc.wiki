@@ -1,7 +1,9 @@
 
+
+
+
 # MySQL
 
-- Install percona
 ```bash
 # yum install -y http://www.percona.com/downloads/percona-release/redhat/0.1-4/percona-release-0.1-4.noarch.rpm
 # yum install -y Percona-Server-server-57
@@ -14,7 +16,6 @@ The auto-generated password was logged in file `/var/log/mysqld.log`:
 [Note] A temporary password is generated for root@localhost: 5Ldy0y-fYomp
 [Note] ...
 ```
-
 More detailed installation information can be found [here][1]
 
 - Change the default password or percona may complain about it:
@@ -29,28 +30,25 @@ More detailed installation information can be found [here][1]
 
 # RabbitMQ
 
-## Update the system
+- Update the system
 ```bash
 # yum install -y epel-release
 # yum update -y
 ```
 
-## Install Erlang
+- Install Erlang
 ```bash
 # yum install -y http://packages.erlang-solutions.com/erlang-solutions-1.0-1.noarch.rpm
 # yum install -y erlang
 ```
 
-## Install RabbitMQ
-
-- Replace ${PASSWORD} with your own password.
-
+- Install RabbitMQ
 ```bash
 # yum install -y rabbitmq-server
 # systemctl start rabbitmq-server
 ```
 
-- Enable `rabbitmq_management` plugin
+- Enable `rabbitmq_management` plugin, and replace ${PASSWORD} with your own password.
 ```bash
 # rabbitmq-plugins enable rabbitmq_management
 # rabbitmqctl add_user justice ${PASSWORD}
@@ -77,9 +75,16 @@ More detailed installation information can be found [here][1]
 ].
 ```
 
-- Restart RabbitMQ-server to take effect
+- Restart RabbitMQ to take effect
 ```bash
 # systemctl restart rabbitmq-server
+```
+
+# Redis
+
+```bash
+# yum install -y redis
+# service redis start
 ```
 
   [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html "here"
