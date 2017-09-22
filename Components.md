@@ -49,11 +49,16 @@ NODE_PORT=5672
 ```bash
 # apt install software-properties-common
 # add-apt-repository ppa:chris-lea/redis-server
-# apt update
+# apt update -y
 # apt install -y redis-server
 ```
 
 # Sentry
+
+- Install Docker
+```bash
+# apt install -y docker.io
+```
 
 - Init Redis and PostgreSQL for Sentry
 ```bash
