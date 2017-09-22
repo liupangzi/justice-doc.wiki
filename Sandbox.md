@@ -33,19 +33,13 @@ See [here](https://golang.org/doc/install)
 ### C/C++
 
 ```bash
-# yum -y install gcc gcc-c++ glibc-static libstdc++-static
 # apt install -y gcc g++
 ```
 
 ### Python 3.6
 
-```bash
-# yum -y install https://centos7.iuscommunity.org/ius-release.rpm
-# yum -y install python36u python36u-pip python36u-devel
-```
+TO be done
 
 ### Perl 6
 
-```bash
-# yum -y install rakudo
-```
+TO be done
