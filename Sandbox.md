@@ -2,20 +2,18 @@
 
 See [here](https://golang.org/doc/install)
 
-# Upgrade kernel with CLONE_NEWUSER
-
-CentOS 7's default kernel disabled CLONE_NEWUSER for security reasons, follow step 1 of [This article](https://www.vultr.com/docs/how-to-deploy-google-bbr-on-centos-7) to upgrade kernel to 4.x to enable it.
-
 # Deploy project
 
-- Download project
+- Checkout project in `/opt`
 ```bash
-# cd /opt && git clone https://github.com/liupangzi/justice-sandbox.git
+# cd /opt
+# git clone https://github.com/liupangzi/justice-sandbox.git
 ```
 
 - Compile
 ```bash
-# cd /opt/justice-sandbox && ./build.sh
+# cd /opt/justice-sandbox
+# ./build.sh
 ```
 
 - CGroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
