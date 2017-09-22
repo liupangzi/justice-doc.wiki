@@ -14,6 +14,7 @@
 ```
 
 # Init project
+
 ```bash
 # mkdir -p /var/www
 # git clone https://github.com/liupangzi/justice-frontend.git /var/www/justice.plus
@@ -23,10 +24,48 @@
 # composer install
 ```
 
+
 ### Development environment
 
-- Replace `192.168.216.128` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis) before `# php yii migrate`
+- Update config `justice.plus/environments/dev/common/config/main-local.php` for MySQL / Redis and RabbitMQ:
+<pre>
+[
+    'components' => [
+        'db' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=<b><i>192.168.216.128</i></b>;dbname=www_justice_plus',
+            'username' => '<b><i>root</i></b>',
+            'password' => '<b><i>xaiTIVP7kB$oHuJecEooq#YsziVvVAzW</i></b>',
+            'charset' => 'utf8',
+        ],
+        'redis' => [
+            'class' => 'yii\redis\Connection',
+            'hostname' => '<b><i>192.168.216.128</i></b>',
+            'port' => <b><i>6379</i></b>,
+            'database' => <b><i>15</i></b>,
+        ],
+        'rabbitMQ' => [
+            'class' => \common\components\queue\BasicRabbitMQProducer::class,
+            'host' => '<b><i>192.168.216.128</i></b>',
+            'port' => <b><i>5672</i></b>,
+            'user' => 'justice',
+            'password' => 'justice',
+            'queueName' => 'justice',
+            'exchangeName' => 'justice',
+            'exchangeType' => 'topic',
+        ],
+    ],
+];
+</pre>
 
+- Update config `justice.plus/environments/dev/common/config/params-local.php` for sentry:
+<pre>
+[
+    'sentryDSN' => '<b><i>http://f3ed86b6e6bd4c6a8c7f1ebf77d65dff:b616b38dc3cd438fbc4ffd789bed18d4@192.168.216.128:12000/2</i></b>',
+];
+</pre>
+
+- Init
 ```bash
 # cd /var/www/justice.plus
 # php init --env=Development --overwrite=All
@@ -39,7 +78,45 @@
 
 ### Production environment
 
-- Replace `127.0.0.1` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis) before `# php yii migrate`
+- Update config `justice.plus/environments/prod/common/config/main-local.php` for MySQL / Redis and RabbitMQ:
+<pre>
+[
+    'components' => [
+        'db' => [
+            'class' => 'yii\db\Connection',
+            'dsn' => 'mysql:host=<b><i>127.0.0.1</i></b>;dbname=www_justice_plus',
+            'username' => '<b><i>root</i></b>',
+            'password' => '<b><i>xaiTIVP7kB$oHuJecEooq#YsziVvVAzW</i></b>',
+            'charset' => 'utf8',
+        ],
+        'redis' => [
+            'class' => 'yii\redis\Connection',
+            'hostname' => '<b><i>127.0.0.1</i></b>',
+            'port' => <b><i>6379</i></b>,
+            'database' => <b><i>15</i></b>,
+        ],
+        'rabbitMQ' => [
+            'class' => \common\components\queue\BasicRabbitMQProducer::class,
+            'host' => '<b><i>127.0.0.1</i></b>',
+            'port' => <b><i>5672</i></b>,
+            'user' => 'justice',
+            'password' => 'justice',
+            'queueName' => 'justice',
+            'exchangeName' => 'justice',
+            'exchangeType' => 'topic',
+        ],
+    ],
+];
+</pre>
+
+- Update config `justice.plus/environments/prod/common/config/params-local.php` for sentry:
+<pre>
+[
+    'sentryDSN' => '<b><i>http://c310ce509417482a98ecf42aaa2fce3d:056872ff2da64d93b121fa615899406e@127.0.0.1:12000/2</i></b>',
+];
+</pre>
+
+- Init
 ```bash
 # cd /var/www/justice.plus
 # php init --env=Production --overwrite=All
