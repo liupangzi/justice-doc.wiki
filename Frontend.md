@@ -1,33 +1,14 @@
 # Install PHP
 
-- PHP 7.1
+- PHP 7.1:
 ```bash
-# rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-# rpm -Uvh https://mirror.webtatic.com/yum/el7/webtatic-release.rpm
-# yum install -y php71w-bcmath php71w-cli php71w-common php71w-fpm php71w-gd php71w-mbstring php71w-mcrypt php71w-mysqlnd php71w-opcache php71w-pdo php71w-process php71w-xml php71w-xmlrpc
+# apt install -y python-software-properties
+# add-apt-repository -y ppa:ondrej/php
+# apt update -y
+# apt install -y php7.1-xml php7.1-mbstring php7.1-zip php7.1-mysql php7.1 php7.1-opcache php7.1-json php7.1-xmlrpc php7.1-curl php7.1-bz2 php7.1-cgi php7.1-cli php7.1-fpm php7.1-gmp php7.1-common php7.1-bcmath php7.1-mcrypt php7.1-gd
 ```
 
-- Sample /etc/php-fpm.d/www.conf
-```
-[www]
-user = nobody
-group = nobody
-
-listen = 127.0.0.1:9000
-
-pm = dynamic
-pm.max_children = 50
-pm.start_servers = 5
-pm.min_spare_servers = 5
-pm.max_spare_servers = 35
-pm.process_idle_timeout = 10s;
-pm.max_requests = 500
-
-slowlog = /var/log/php-fpm/www-slow.log
-request_slowlog_timeout = 10s
-```
-
-- Composer
+- Install Composer
 ```
 # curl -o /usr/local/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/local/bin/composer
 ```
@@ -42,34 +23,37 @@ request_slowlog_timeout = 10s
 # composer install
 ```
 
-### for development environment
+### Development environment
+
+- Replace `192.168.216.128` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis) before `# php yii migrate`
+
 ```bash
 # cd /var/www/justice.plus
 # php init --env=Development --overwrite=All
-// Here, replcae `192.168.216.128` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis)
 # php yii migrate
 # php yii fixture "*"
-# chown -R nobody:nobody /var/www/justice.plus
+# chown -R www-data:www-data /var/www/justice.plus
 # php yii serve --docroot="www/web" localhost:8888
 # php yii serve --docroot="admin/web" localhost:9999
 ```
 
-### for production environment
+### Production environment
+
+- Replace `127.0.0.1` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis) before `# php yii migrate`
 ```bash
 # cd /var/www/justice.plus
 # php init --env=Production --overwrite=All
-// Here, replcae `127.0.0.1` in `/var/www/justice.plus/common/config/main-local.php` with your own IP(including MySQL / RabbitMQ / Redis)
 # php yii migrate
-# chown -R nobody:nobody /var/www/justice.plus
+# chown -R www-data:www-data /var/www/justice.plus
 ```
-
-# Nginx
 
 - Install Openresty
 ```bash
-# yum install -y yum-utils
-# yum-config-manager --add-repo https://openresty.org/package/centos/openresty.repo
-# yum install -y openresty
+# wget -qO - https://openresty.org/package/pubkey.gpg | sudo apt-key add -
+# apt -y install software-properties-common
+# add-apt-repository -y "deb http://openresty.org/package/ubuntu $(lsb_release -sc) main"
+# apt update -y
+# apt install -y openresty
 ```
 
 - Sample server block of nginx.conf
@@ -121,5 +105,5 @@ server {
 
 - Start nginx
 ```bash
-# service openresty start
+# /etc/init.d/openresty start
 ```
