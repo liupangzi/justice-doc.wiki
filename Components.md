@@ -7,26 +7,24 @@
 > CREATE DATABASE www_justice_plus;
 ```
 
+- Update `/etc/mysql/percona-server.conf.d/mysqld.cnf`:
+```
++ bind-address = 192.168.216.128
+```
+
+- Restart Percona Server
+```
+# /etc/init.d/mysql restart
+```
+
 # RabbitMQ
-
-- Update the system
-```bash
-# yum install -y epel-release
-# yum update -y
-```
-
-- Install Erlang
-```bash
-# yum install -y http://packages.erlang-solutions.com/erlang-solutions-1.0-1.noarch.rpm
-# yum install -y erlang
-```
 
 - Install RabbitMQ
 ```bash
-# yum install -y rabbitmq-server
+# apt install -y rabbitmq-server
 ```
 
-- Enable `rabbitmq_management` plugin, and replace ${PASSWORD} with your own password.
+- Enable `rabbitmq_management` plugin for **development environment**, and replace ${PASSWORD} with your own password.
 ```bash
 # rabbitmq-plugins enable rabbitmq_management
 # rabbitmqctl add_user justice ${PASSWORD}
@@ -34,35 +32,25 @@
 # rabbitmqctl set_permissions -p / justice ".*" ".*" ".*"
 ```
 
-- Sample config for `/etc/rabbitmq/rabbitmq.config`
+- Update `/etc/rabbitmq/rabbitmq-env.conf`:
 ```
-[
-  {kernel, [
-    {inet_default_connect_options, [{nodelay, true}]},
-    {inet_default_listen_options,  [{nodelay, true}]},
-    {inet_dist_use_interface,{127,0,0,1}}
-  ]},
-  {rabbit, [
-    {loopback_users, []},
-    {tcp_listeners, [{"127.0.0.1", 5672}]},
-    {tcp_listen_options, [{backlog, 4096}, {nodelay, true}, {sndbuf, 196608}, {recbuf, 196608}]},
-    {num_tcp_acceptors, 50},
-    {vm_memory_high_watermark, 0.8},
-    {vm_memory_high_watermark_paging_ratio, 0.75}
-  ]}
-].
+NODENAME=justice
+NODE_IP_ADDRESS=127.0.0.1
+NODE_PORT=5672
 ```
 
-- Start RabbitMQ to take effect
+- Restart RabbitMQ:
 ```bash
-# systemctl start rabbitmq-server
+# /etc/init.d/rabbitmq-server restart
 ```
 
 # Redis
 
 ```bash
-# yum install -y redis
-# service redis start
+# apt install software-properties-common
+# add-apt-repository ppa:chris-lea/redis-server
+# apt update
+# apt install -y redis-server
 ```
 
 # Sentry
