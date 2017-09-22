@@ -9,9 +9,9 @@ System requires [JDK8](http://www.oracle.com/technetwork/pt/java/javase/download
 sentry.dsn=${DSN}
 ```
 
-- add `spring.profiles.active=local` or `spring.profiles.active=test` for development environment or test environment
+- Add `spring.profiles.active=local` or `spring.profiles.active=test` for development environment or test environment before starting tomcat;
 
-- update `application-*.properties` for each environment
+- Update `application-*.properties` for each environment.
 
 # Deploy .war and start Tomcat
 ```bash
