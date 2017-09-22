@@ -20,16 +20,14 @@ CentOS 7's default kernel disabled CLONE_NEWUSER for security reasons, follow st
 
 - CGroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
 
-> warning: replace ${BASEDIR} below with your own path, e.g. /opt/justice-sandbox
-
 ```bash
 # echo 1 > /sys/fs/cgroup/cpu/notify_on_release
 # echo 1 > /sys/fs/cgroup/memory/notify_on_release
 # echo 1 > /sys/fs/cgroup/pids/notify_on_release
 
-# echo "${BASEDIR}/bin/clean_cpu_cgroup.sh" > /sys/fs/cgroup/cpu/release_agent
-# echo "${BASEDIR}/bin/clean_memory_cgroup.sh" > /sys/fs/cgroup/memory/release_agent
-# echo "${BASEDIR}/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
+# echo "/opt/justice-sandbox/bin/clean_cpu_cgroup.sh" > /sys/fs/cgroup/cpu/release_agent
+# echo "/opt/justice-sandbox/bin/clean_memory_cgroup.sh" > /sys/fs/cgroup/memory/release_agent
+# echo "/opt/justice-sandbox/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
 ```
 
 # OJ Language Support
