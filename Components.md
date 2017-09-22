@@ -12,19 +12,19 @@
 + bind-address = 192.168.216.128
 ```
 
-- Restart Percona Server
+- Restart Percona Server:
 ```
 # /etc/init.d/mysql restart
 ```
 
 # RabbitMQ
 
-- Install RabbitMQ
+- Install RabbitMQ:
 ```bash
 # apt install -y rabbitmq-server
 ```
 
-- Enable `rabbitmq_management` plugin for **development environment**, and replace ${PASSWORD} with your own password.
+- Enable `rabbitmq_management` plugin for **development environment**, and replace ${PASSWORD} with your own password:
 ```bash
 # rabbitmq-plugins enable rabbitmq_management
 # rabbitmqctl add_user justice ${PASSWORD}
@@ -55,12 +55,12 @@ NODE_PORT=5672
 
 # Sentry
 
-- Install Docker
+- Install Docker:
 ```bash
 # apt install -y docker.io
 ```
 
-- Init Redis and PostgreSQL for Sentry
+- Init Redis and PostgreSQL for Sentry:
 ```bash
 # docker run -d --name sentry-redis redis
 # docker run -d --name sentry-postgres -e POSTGRES_PASSWORD=sentry -e POSTGRES_USER=sentry postgres
