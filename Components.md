@@ -67,23 +67,4 @@ NODE_PORT=5672
 
 # Sentry
 
-- Install Docker:
-```bash
-# apt install -y docker.io
-```
-
-- Init Redis and PostgreSQL for Sentry:
-```bash
-# docker run -d --name sentry-redis redis
-# docker run -d --name sentry-postgres -e POSTGRES_PASSWORD=sentry -e POSTGRES_USER=sentry postgres
-# docker run --rm sentry config generate-secret-key
-```
-The last command outputs ${key} for sentry.
-
-```bash
-# docker run -d --name sentry-web -e SENTRY_SECRET_KEY='${key}' --link sentry-redis:redis --link sentry-postgres:postgres -p 12000:9000 sentry
-# docker run -d --name sentry-cron -e SENTRY_SECRET_KEY='${key}' --link sentry-postgres:postgres --link sentry-redis:redis sentry run cron
-# docker run -d --name sentry-worker -e SENTRY_SECRET_KEY='${key}' --link sentry-postgres:postgres --link sentry-redis:redis sentry run worker
-```
-
-  [1]: https://www.percona.com/doc/percona-server/LATEST/installation/yum_repo.html "here"
+- Follow [this instruction](https://docs.sentry.io/server/installation/docker/) to install Sentry.
