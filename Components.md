@@ -35,7 +35,7 @@
 - Update `/etc/rabbitmq/rabbitmq-env.conf`:
 ```
 NODENAME=justice
-NODE_IP_ADDRESS=127.0.0.1
+NODE_IP_ADDRESS=192.168.216.128
 NODE_PORT=5672
 ```
 
@@ -46,11 +46,23 @@ NODE_PORT=5672
 
 # Redis
 
+- Install Redis
 ```bash
 # apt install software-properties-common
 # add-apt-repository ppa:chris-lea/redis-server
 # apt update -y
 # apt install -y redis-server
+```
+
+- Change binding IP:
+```
+- bind 127.0.0.1
++ bind 192.168.216.128
+```
+
+- Restart Redis:
+```bash
+# /etc/init.d/redis-server restart
 ```
 
 # Sentry
