@@ -139,8 +139,8 @@ server {
     listen 80;
     server_name admin.justice.plus;
 
-    access_log /var/log/nginx/admin_justice_plus.access.log main;
-    error_log /var/log/nginx/admin_justice_plus.error.log warn;
+    access_log logs/admin_justice_plus.access.log main;
+    error_log logs/admin_justice_plus.error.log warn;
 
     root /var/www/justice.plus/admin/web;
     index index.php;
@@ -161,8 +161,8 @@ server {
     listen 80;
     server_name www.justice.plus;
 
-    access_log /var/log/nginx/www_justice_plus.access.log main;
-    error_log /var/log/nginx/www_justice_plus.error.log warn;
+    access_log logs/www_justice_plus.access.log main;
+    error_log logs/www_justice_plus.error.log warn;
 
     root /var/www/justice.plus/www/web;
     index index.php;
