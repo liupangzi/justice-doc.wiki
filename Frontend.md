@@ -41,15 +41,15 @@
         'redis' => [
             'class' => 'yii\redis\Connection',
             'hostname' => '<b><i>192.168.216.128</i></b>',
-            'port' => <b><i>6379</i></b>,
-            'database' => <b><i>15</i></b>,
+            'port' => 6379,
+            'database' => 15,
         ],
         'rabbitMQ' => [
             'class' => \common\components\queue\BasicRabbitMQProducer::class,
             'host' => '<b><i>192.168.216.128</i></b>',
-            'port' => <b><i>5672</i></b>,
+            'port' => 5672,
             'user' => 'justice',
-            'password' => 'justice',
+            'password' => '<b><i>justice</i></b>',
             'queueName' => 'justice',
             'exchangeName' => 'justice',
             'exchangeType' => 'topic',
@@ -92,15 +92,15 @@
         'redis' => [
             'class' => 'yii\redis\Connection',
             'hostname' => '<b><i>127.0.0.1</i></b>',
-            'port' => <b><i>6379</i></b>,
-            'database' => <b><i>15</i></b>,
+            'port' => 6379,
+            'database' => 15,
         ],
         'rabbitMQ' => [
             'class' => \common\components\queue\BasicRabbitMQProducer::class,
             'host' => '<b><i>127.0.0.1</i></b>',
-            'port' => <b><i>5672</i></b>,
+            'port' => 5672,
             'user' => 'justice',
-            'password' => 'justice',
+            'password' => '<b><i>justice</i></b>',
             'queueName' => 'justice',
             'exchangeName' => 'justice',
             'exchangeType' => 'topic',
@@ -126,14 +126,14 @@
 
 - Install Openresty
 ```bash
-# wget -qO - https://openresty.org/package/pubkey.gpg | sudo apt-key add -
+# wget -qO - https://openresty.org/package/pubkey.gpg | apt-key add -
 # apt -y install software-properties-common
 # add-apt-repository -y "deb http://openresty.org/package/ubuntu $(lsb_release -sc) main"
 # apt update -y
 # apt install -y openresty
 ```
 
-- Sample server block of nginx.conf
+- Sample server block of `/usr/local/openresty/nginx/conf/nginx.conf`
 ```
 server {
     listen 80;
@@ -150,7 +150,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass 127.0.0.1:9001;
+        fastcgi_pass 127.0.0.1:9000;
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;
@@ -172,7 +172,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass 127.0.0.1:9001;
+        fastcgi_pass 127.0.0.1:9000;
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;
@@ -180,7 +180,8 @@ server {
 }
 ```
 
-- Start nginx
+- Start nginx && PHP-fpm
 ```bash
 # /etc/init.d/openresty start
+# /etc/init.d/php7.1-fpm start
 ```
