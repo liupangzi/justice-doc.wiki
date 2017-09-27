@@ -8,9 +8,9 @@
 ```
 
 - Update `/etc/mysql/percona-server.conf.d/mysqld.cnf`:
-```
-+ bind-address = 192.168.216.128
-```
+<pre>
++ bind-address = <b><i>192.168.216.128</i></b>
+</pre>
 
 - Restart Percona Server:
 ```
@@ -33,11 +33,11 @@
 ```
 
 - Update `/etc/rabbitmq/rabbitmq-env.conf`:
-```
+<pre>
 NODENAME=justice
-NODE_IP_ADDRESS=192.168.216.128
+NODE_IP_ADDRESS=<b><i>192.168.216.128</i></b>
 NODE_PORT=5672
-```
+</pre>
 
 - Restart RabbitMQ:
 ```bash
