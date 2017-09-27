@@ -55,10 +55,9 @@ NODE_PORT=5672
 ```
 
 - Update `/etc/redis/redis.conf`:
-```
-- bind 127.0.0.1
-+ bind 192.168.216.128
-```
+<pre>
+bind <b><i>192.168.216.128</i></b>
+</pre>
 
 - Restart Redis:
 ```bash
