@@ -133,6 +133,11 @@
 # apt install -y openresty
 ```
 
+- Edit `/etc/php/7.1/fpm/pool.d/www.conf` to change PHP-FPM from listening on unix socket to listening on TCP/IP port:
+```bash
++ listen = 127.0.0.1:9000
+``` 
+
 - Sample server block of `/usr/local/openresty/nginx/conf/nginx.conf`
 ```
 server {
