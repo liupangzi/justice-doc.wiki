@@ -24,7 +24,7 @@
 # apt install -y rabbitmq-server
 ```
 
-- Enable `rabbitmq_management` plugin for **development environment**, and replace ${PASSWORD} with your own password:
+- Enable `rabbitmq_management` plugin, and replace ${PASSWORD} with your own password:
 ```bash
 # rabbitmq-plugins enable rabbitmq_management
 # rabbitmqctl add_user justice ${PASSWORD}
