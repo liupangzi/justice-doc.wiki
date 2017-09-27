@@ -12,5 +12,6 @@
 
 # Deploy .war and start Tomcat
 ```bash
-bin/startup.sh
+# mkdir -p /var/log/justice/code
+# bin/startup.sh
 ```
