@@ -135,6 +135,7 @@
 
 - Edit `/etc/php/7.1/fpm/pool.d/www.conf` to change PHP-FPM from listening on unix socket to listening on TCP/IP port:
 ```bash
+- listen = /run/php/php7.1-fpm.sock
 + listen = 127.0.0.1:9000
 ``` 
 
