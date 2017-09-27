@@ -66,4 +66,8 @@ bind <b><i>192.168.216.128</i></b>
 
 # Sentry
 
+```bash
+# apt install -y make docker.io
+```
+
 - Follow [this instruction](https://docs.sentry.io/server/installation/docker/) to install Sentry.
