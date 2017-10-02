@@ -10,22 +10,10 @@ See [here](https://golang.org/doc/install)
 # git clone https://github.com/liupangzi/justice-sandbox.git
 ```
 
-- Compile
+- Init(compile binaries, enable [cgroup auto clean-up](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters), etc)
 ```bash
 # cd /opt/justice-sandbox
 # ./build.sh
-```
-
-- CGroup auto release (See [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/sec-common_tunable_parameters))
-
-```bash
-# echo 1 > /sys/fs/cgroup/cpu/notify_on_release
-# echo 1 > /sys/fs/cgroup/memory/notify_on_release
-# echo 1 > /sys/fs/cgroup/pids/notify_on_release
-
-# echo "/opt/justice-sandbox/bin/clean_cpu_cgroup.sh" > /sys/fs/cgroup/cpu/release_agent
-# echo "/opt/justice-sandbox/bin/clean_memory_cgroup.sh" > /sys/fs/cgroup/memory/release_agent
-# echo "/opt/justice-sandbox/bin/clean_pids_cgroup.sh" > /sys/fs/cgroup/pids/release_agent
 ```
 
 # OJ Language Support
